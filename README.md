@@ -547,6 +547,7 @@ MCP is a protocol designed to connect LLMs to data, tools, filesystems, and exte
 | 🟢 **[Playwright MCP](https://github.com/microsoft/playwright-mcp)** <br> [![Stars](https://img.shields.io/github/stars/microsoft/playwright-mcp?style=flat-square&label=%E2%98%85)](https://github.com/microsoft/playwright-mcp) | Microsoft | Browser automation server. | Exposes headless browser actions (navigate, click, type, screenshot). |
 | 🟢 **[SolidCraft](https://github.com/tangency-labs/solidcraft)** <br> [![Stars](https://img.shields.io/github/stars/tangency-labs/solidcraft?style=flat-square&label=%E2%98%85)](https://github.com/tangency-labs/solidcraft) | tangency-labs | Parametric 3D CAD application written in pure Rust exposing automation and geometric modeling to AI agents via MCP. | Parametric CAD tools, B-rep geometry generation, STEP file export, desktop & headless agent automation |
 | 🟢 **[TradingView MCP](https://github.com/tradesdontlie/tradingview-mcp)** <br> [![Stars](https://img.shields.io/github/stars/tradesdontlie/tradingview-mcp?style=flat-square&label=%E2%98%85)](https://github.com/tradesdontlie/tradingview-mcp) | tradesdontlie | Model Context Protocol server connecting Claude Code and AI agents directly to TradingView Desktop for technical chart queries. | TradingView Desktop API, chart data queries, technical indicator analysis |
+| - | - | Local photographic memory for your Mac and your AI agents. | [ReMynd](https://remyndai.com) |
 
 
 ## ⚡ LLM Inference & Local Serving Engines
