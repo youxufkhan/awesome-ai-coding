@@ -6,12 +6,12 @@ description: Use when updating the Awesome AI Coding Tools repository (README.md
 # Awesome AI Coding List Updater
 
 ## Overview
-Automates discovering, curating, and formatting weekly additions for the **Awesome AI Coding Tools, IDEs & Agents** repository ([README.md](file:///home/xuf/apps/my-awesome-ai/README.md)). Combines fast GitHub API candidate discovery with human-grade editorial curation.
+Automates discovering, curating, and formatting weekly additions for the **Awesome AI Coding Tools, IDEs & Agents** repository (`README.md`). Combines fast GitHub API candidate discovery with human-grade editorial curation.
 
 ## When to Use
 - User asks to perform a weekly update to the repository.
 - Discovering latest trending AI coding tools, CLI agents, IDEs, MCP servers, or agent skills.
-- Adding newly discovered repositories to [README.md](file:///home/xuf/apps/my-awesome-ai/README.md) while maintaining strict table schemas and alphabetical ordering.
+- Adding newly discovered repositories to `README.md` while maintaining strict table schemas and alphabetical ordering.
 
 When **NOT** to use:
 - Updating general non-AI repositories or non-developer software lists.
@@ -33,7 +33,7 @@ Run the discovery command in the repository workspace:
 ```bash
 python3 fix.py --discover
 ```
-This queries GitHub via authenticated `gh` CLI across user stars, trending topics, and key AI coding queries, excluding repositories already listed in [README.md](file:///home/xuf/apps/my-awesome-ai/README.md).
+This queries GitHub via authenticated `gh` CLI across user stars, trending topics, and key AI coding queries, excluding repositories already listed in `README.md`.
 
 ### Step 2: Editorial Screening (Scope Filtering)
 Only select projects matching the repository's core focus:
@@ -79,7 +79,13 @@ Create a JSON file with selected, vetted entries:
   }
 ]
 ```
-Apply to [README.md](file:///home/xuf/apps/my-awesome-ai/README.md):
+The 4th-column JSON key depends on category — a wrong key silently falls back to generic filler (`Automated, open-source`, `VS Code / Cursor`, ...):
+- `Skills` → `"target"`
+- `Extensions` → `"platform"` (fills the Platform Support column)
+- Every other category, including `MCP` → `"features"`
+
+Discovery's auto `category` is often wrong — always reassign it yourself. Check `git status` first: a previous week's update may be sitting uncommitted.
+Apply to `README.md`:
 ```bash
 python3 fix.py --apply-file vetted.json
 ```
